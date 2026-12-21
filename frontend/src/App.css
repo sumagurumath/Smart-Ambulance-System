@@ -1,0 +1,2439 @@
+
+/* ==========================================
+   SMART AMBULANCE SYSTEM - FINAL LAYOUT
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  max-width: none;
+}
+
+.app-container,
+.main-content {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.main-content {
+  padding: 0 14px;
+  margin-top: 12px;
+}
+
+/* Main content sections */
+.content-section {
+  width: 100%;
+  max-width: none;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+/* ==========================================
+   ADMIN DASHBOARD - THREE MAIN COLUMNS
+   ========================================== */
+
+.admin-tab-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* The three dashboard sections */
+.admin-tab-content:has(> .dashboard-subsection) {
+  display: grid;
+  grid-template-columns:
+    minmax(210px, 0.85fr)
+    minmax(350px, 1.4fr)
+    minmax(300px, 1.2fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.admin-tab-content > .dashboard-subsection {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 13px;
+  border: 1px solid #e5dce9;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.admin-tab-content > .dashboard-subsection > h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+}
+
+/* Ambulance availability cards */
+.admin-tab-content .data-grid {
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.admin-tab-content .data-card {
+  padding: 12px;
+  margin: 0;
+}
+
+/* Emergency allocation cards */
+.admin-tab-content .emergency-card {
+  width: 100%;
+  margin: 9px 0;
+  padding: 13px;
+}
+
+/* ==========================================
+   HOSPITAL MANAGEMENT - FOUR COLUMNS
+   ========================================== */
+
+.hospital-management {
+  width: 100%;
+  max-width: none;
+  padding: 5px;
+}
+
+.hospital-management .data-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hospital-management .data-card {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  margin: 0;
+}
+
+/* Hospital statistics */
+.hospital-management .stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+
+/* ==========================================
+   HOSPITAL EMERGENCY NOTIFICATIONS
+   FOUR CARDS PER ROW
+   ========================================== */
+
+/* Grid layout for notification cards */
+.hospital-management .dashboard-subsection:has(.emergency-card) {
+  width: 100%;
+  min-width: 0;
+}
+
+/* When notifications are direct children of the section */
+.hospital-management .dashboard-subsection:has(> .emergency-card) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hospital-management .dashboard-subsection:has(> .emergency-card) > h3 {
+  grid-column: 1 / -1;
+}
+
+.hospital-management .emergency-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 13px;
+}
+
+/* ==========================================
+   TRAFFIC DASHBOARD
+   ========================================== */
+
+.traffic-dashboard {
+  width: 100%;
+  max-width: none;
+  padding: 5px;
+}
+
+.traffic-layout {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  gap: 14px;
+}
+
+.traffic-map-container {
+  width: 100%;
+  min-width: 0;
+}
+
+.traffic-map-container .leaflet-container {
+  width: 100%;
+  height: 430px;
+}
+
+/* ==========================================
+   REDUCE UNUSED VERTICAL SPACE
+   ========================================== */
+
+.dashboard-subsection {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+}
+
+.stats-grid {
+  margin-top: 12px;
+  margin-bottom: 18px;
+}
+
+.emergency-card {
+  margin-top: 9px;
+  margin-bottom: 9px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 1100px) {
+  .admin-tab-content:has(> .dashboard-subsection) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-tab-content > .dashboard-subsection:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .hospital-management .data-grid,
+  .hospital-management .dashboard-subsection:has(> .emergency-card) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hospital-management .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 650px) {
+  .main-content {
+    padding: 0 7px;
+  }
+
+  .content-section {
+    padding: 12px;
+  }
+
+  .admin-tab-content:has(> .dashboard-subsection) {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-tab-content > .dashboard-subsection:last-child {
+    grid-column: auto;
+  }
+
+  .hospital-management .data-grid,
+  .hospital-management .dashboard-subsection:has(> .emergency-card),
+  .hospital-management .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .traffic-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .traffic-map-container .leaflet-container {
+    height: 300px;
+  }
+}
+
+/* HOSPITAL MANAGEMENT - FINAL COMPACT GRID */
+
+.hospital-management {
+  width: 100%;
+  max-width: none;
+  padding: 8px;
+}
+
+.hospital-summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hospital-bed-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Four hospitals per row */
+.hospital-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.hospital-info-card {
+  min-width: 0;
+  padding: 15px;
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid #e3d8e9;
+  border-radius: 12px;
+}
+
+.hospital-info-card h4 {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.hospital-bed-details {
+  background: #f4eff8;
+  padding: 9px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.hospital-bed-details p {
+  margin: 5px 0;
+}
+
+.hospital-coordinates {
+  font-size: 11px !important;
+  color: #756780;
+}
+
+/* Emergency notification filter */
+.hospital-filter {
+  max-width: 350px;
+  margin-bottom: 15px;
+}
+
+/* Four emergency notifications per row */
+.hospital-notifications-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  align-items: stretch;
+}
+
+.hospital-notification-card {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  background: #fffdfb;
+}
+
+.hospital-notification-card .card-heading {
+  align-items: flex-start;
+}
+
+.hospital-notification-card .card-heading h3 {
+  font-size: 16px;
+}
+
+.hospital-notification-card p {
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hospital-status-control {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.hospital-status-control select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Reduce vertical spacing */
+.hospital-management .dashboard-subsection {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.hospital-management .section-heading {
+  margin-bottom: 12px;
+}
+
+/* Responsive layouts */
+@media (max-width: 1100px) {
+  .hospital-cards-grid,
+  .hospital-notifications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hospital-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hospital-cards-grid,
+  .hospital-notifications-grid,
+  .hospital-summary-grid,
+  .hospital-bed-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   SMART AMBULANCE SYSTEM - DASHBOARD DESIGN RESTORE
+   Purple + Beige Theme | Responsive Layout
+   Add this block at the VERY BOTTOM of App.css
+===================================================== */
+
+:root {
+  --sa-purple: #4b286d;
+  --sa-purple-dark: #321b4b;
+  --sa-purple-light: #76528f;
+  --sa-beige: #f5efe6;
+  --sa-card: #fffdf9;
+  --sa-border: #e5d9cc;
+  --sa-text: #30263a;
+  --sa-muted: #716779;
+  --sa-green: #23845c;
+  --sa-red: #bd4545;
+  --sa-shadow: 0 3px 12px rgba(54, 35, 69, 0.09);
+}
+
+/* ---------- GLOBAL APPEARANCE ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--sa-beige) !important;
+  color: var(--sa-text);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+.app-container {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  background: var(--sa-beige) !important;
+}
+
+/* ---------- HEADER ---------- */
+
+.main-header {
+  width: 100%;
+  background: linear-gradient(
+    115deg,
+    var(--sa-purple-dark),
+    var(--sa-purple),
+    var(--sa-purple-light)
+  ) !important;
+  color: #fff !important;
+  padding: 20px 3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.main-header h1,
+.main-header p,
+.header-tagline {
+  color: #fff !important;
+}
+
+.main-header h1 {
+  font-size: 27px;
+  margin: 0 0 5px;
+}
+
+.main-header p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.header-tagline {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ---------- NAVIGATION ---------- */
+
+.main-navigation {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 12px 3%;
+  background: #eee4f2 !important;
+  border-bottom: 1px solid var(--sa-border);
+}
+
+.nav-button,
+.admin-tab {
+  background: #fffdf9 !important;
+  color: var(--sa-purple) !important;
+  border: 1px solid #d9c9e3 !important;
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-button:hover,
+.admin-tab:hover,
+.nav-button.active,
+.admin-tab.active {
+  background: var(--sa-purple) !important;
+  color: #fff !important;
+}
+
+/* ---------- MAIN CONTENT ---------- */
+
+.main-content {
+  width: 98% !important;
+  max-width: none !important;
+  margin: 16px auto !important;
+  padding: 0 8px;
+  min-height: 70vh;
+}
+
+.content-section {
+  width: 100%;
+  max-width: none !important;
+  background: var(--sa-beige) !important;
+  color: var(--sa-text) !important;
+  border-radius: 12px;
+  padding: 18px !important;
+  margin: 0 auto 18px !important;
+  box-shadow: none;
+}
+
+.section-heading h2,
+.dashboard-subsection h3 {
+  color: var(--sa-purple) !important;
+}
+
+.section-heading p {
+  color: var(--sa-muted) !important;
+}
+
+/* ---------- ADMIN TABS ---------- */
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--sa-border);
+}
+
+.admin-tab {
+  font-size: 13px;
+}
+
+/* ---------- SUMMARY CARDS ---------- */
+
+.admin-dashboard-layout {
+  width: 100%;
+  min-width: 0;
+}
+
+.dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 17px;
+}
+
+.summary-card {
+  min-width: 0;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: var(--sa-card) !important;
+  border: 1px solid var(--sa-border);
+  border-left: 4px solid var(--sa-purple);
+  border-radius: 9px;
+  box-shadow: var(--sa-shadow);
+  color: var(--sa-text) !important;
+}
+
+.summary-card > span {
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.summary-card h3 {
+  margin: 0 0 4px;
+  color: var(--sa-purple) !important;
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.summary-card p {
+  margin: 0;
+  color: var(--sa-muted) !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- THREE-COLUMN ADMIN DASHBOARD ---------- */
+
+.admin-three-columns {
+  display: grid;
+  grid-template-columns:
+    minmax(210px, 0.85fr)
+    minmax(380px, 1.55fr)
+    minmax(260px, 1.1fr);
+  gap: 13px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.admin-column {
+  min-width: 0;
+  height: 650px;
+  display: flex;
+  flex-direction: column;
+  background: var(--sa-card) !important;
+  border: 1px solid var(--sa-border);
+  border-radius: 10px;
+  box-shadow: var(--sa-shadow);
+  overflow: hidden;
+}
+
+.column-heading {
+  flex-shrink: 0;
+  min-height: 54px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #eee4f2 !important;
+  border-bottom: 1px solid var(--sa-border);
+}
+
+.column-heading h3 {
+  margin: 0;
+  color: var(--sa-purple) !important;
+  font-size: 15px;
+}
+
+.column-heading > span {
+  color: var(--sa-muted) !important;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.column-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #a88bb9 #f1eaf3;
+}
+
+.column-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.column-scroll::-webkit-scrollbar-thumb {
+  background: #a88bb9;
+  border-radius: 10px;
+}
+
+/* ---------- COMPACT CARDS ---------- */
+
+.compact-ambulance-card,
+.compact-emergency-card {
+  min-width: 0;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #fff !important;
+  color: var(--sa-text) !important;
+  border: 1px solid var(--sa-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(54, 35, 69, 0.06);
+  overflow-wrap: anywhere;
+}
+
+.compact-ambulance-card {
+  border-left: 4px solid var(--sa-green);
+}
+
+.compact-emergency-card {
+  border-left: 4px solid var(--sa-purple-light);
+}
+
+.compact-ambulance-card p,
+.compact-emergency-card p {
+  color: var(--sa-text) !important;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.compact-emergency-card h4,
+.compact-ambulance-card strong {
+  color: var(--sa-purple-dark) !important;
+  font-size: 13px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.card-heading h4 {
+  margin: 0;
+  color: var(--sa-purple) !important;
+  font-size: 14px;
+}
+
+.status-label {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #eee4f2 !important;
+  color: var(--sa-purple-dark) !important;
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.available-status {
+  background: #e1f3e9 !important;
+  color: #176b49 !important;
+}
+
+/* ---------- RECOMMENDATION PANEL ---------- */
+
+.recommendation-panel {
+  margin-top: 10px;
+  padding: 11px;
+  background: #f5eff8 !important;
+  border: 1px solid #ddcce7;
+  border-radius: 8px;
+}
+
+.recommendation-panel h4 {
+  color: var(--sa-purple) !important;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.recommendation-panel select {
+  width: 100%;
+  margin: 5px 0 10px;
+}
+
+/* ---------- INPUTS AND BUTTONS ---------- */
+
+.main-content input,
+.main-content select,
+.main-content textarea {
+  max-width: 100%;
+  color: var(--sa-text) !important;
+  background: #fff !important;
+  border: 1px solid #d8cbdc !important;
+  border-radius: 6px;
+  padding: 9px 10px;
+  font-size: 13px;
+}
+
+.main-content label {
+  color: var(--sa-purple-dark) !important;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.primary-button {
+  background: var(--sa-purple) !important;
+  color: #fff !important;
+  border: 1px solid var(--sa-purple) !important;
+  border-radius: 6px;
+  padding: 10px 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-button {
+  background: #eee4f2 !important;
+  color: var(--sa-purple-dark) !important;
+  border: 1px solid #d7c4e1 !important;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compact-emergency-card button {
+  width: 100%;
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.compact-emergency-card select {
+  width: 100%;
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.compact-emergency-card small,
+.admin-column small {
+  display: block;
+  color: var(--sa-muted) !important;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+/* ---------- OTHER DASHBOARD CARDS ---------- */
+
+.data-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.data-card,
+.emergency-card {
+  min-width: 0;
+  background: var(--sa-card) !important;
+  color: var(--sa-text) !important;
+  border: 1px solid var(--sa-border);
+  border-radius: 9px;
+  padding: 14px;
+  box-shadow: var(--sa-shadow);
+  overflow-wrap: anywhere;
+}
+
+.data-card h3,
+.data-card h4,
+.emergency-card h3,
+.emergency-card h4 {
+  color: var(--sa-purple) !important;
+}
+
+.data-card p,
+.emergency-card p {
+  color: var(--sa-text) !important;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- HOSPITAL MANAGEMENT ---------- */
+
+.hospital-management,
+.traffic-dashboard {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto;
+}
+
+.hospital-management .data-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.hospital-management .emergency-card {
+  height: 100%;
+}
+
+.hospital-management .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 11px;
+}
+
+/* ---------- TRAFFIC DASHBOARD ---------- */
+
+.traffic-dashboard {
+  color: var(--sa-text) !important;
+}
+
+.traffic-layout {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr);
+  gap: 15px;
+}
+
+.traffic-map-container {
+  min-width: 0;
+  width: 100%;
+}
+
+.traffic-map-container .leaflet-container {
+  width: 100%;
+  height: 430px;
+  border-radius: 9px;
+}
+
+.route-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+/* ---------- FOOTER ---------- */
+
+.main-footer {
+  width: 100%;
+  margin-top: 20px;
+  padding: 17px 12px;
+  text-align: center;
+  color: #fff !important;
+  background: var(--sa-purple-dark) !important;
+}
+
+.main-footer p {
+  color: #fff !important;
+  margin: 4px;
+  font-size: 12px;
+}
+
+/* ---------- NOTIFICATIONS ---------- */
+
+.notification-message {
+  width: 100%;
+  border-radius: 7px;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+/* ---------- LAPTOP / SMALL DESKTOP ---------- */
+
+@media (max-width: 1150px) {
+  .admin-three-columns {
+    grid-template-columns: minmax(190px, 0.8fr) minmax(320px, 1.4fr);
+  }
+
+  .admin-column:last-child {
+    grid-column: 1 / -1;
+    height: 430px;
+  }
+
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 760px) {
+  .main-header {
+    padding: 16px;
+  }
+
+  .main-header h1 {
+    font-size: 21px;
+  }
+
+  .main-content {
+    width: 100% !important;
+    padding: 0 8px;
+  }
+
+  .content-section {
+    padding: 12px !important;
+  }
+
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-three-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-column,
+  .admin-column:last-child {
+    grid-column: auto;
+    height: 440px;
+  }
+
+  .traffic-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .traffic-map-container .leaflet-container {
+    height: 350px;
+  }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 480px) {
+  .dashboard-summary-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .summary-card {
+    min-height: 70px;
+    padding: 9px;
+  }
+
+  .summary-card h3 {
+    font-size: 19px;
+  }
+
+  .summary-card p {
+    font-size: 10px;
+  }
+
+  .main-navigation {
+    padding: 9px;
+  }
+
+  .nav-button,
+  .admin-tab {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .admin-column,
+  .admin-column:last-child {
+    height: 400px;
+  }
+
+  .hospital-management .data-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   FINAL LAYOUT AND PURPLE-BEIGE THEME
+   ========================================= */
+
+:root {
+  --primary-purple: #65518f;
+  --deep-purple: #493768;
+  --soft-purple: #eee8f6;
+  --beige: #f5f0e8;
+  --card-bg: #fffdf9;
+  --text-dark: #29243a;
+  --text-muted: #625b6b;
+  --border-soft: #ded5e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--beige) !important;
+  color: var(--text-dark);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.app-container {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  background: var(--beige);
+}
+
+.main-header {
+  width: 100%;
+  background: linear-gradient(120deg, #493768, #7963a1) !important;
+  color: white !important;
+  padding: 22px 4% !important;
+}
+
+.main-header h1,
+.main-header p,
+.header-tagline {
+  color: white !important;
+}
+
+.main-navigation {
+  width: 100%;
+  padding: 12px 3% !important;
+  background: #e9e1f0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-button,
+.admin-tab {
+  background: #fffdf9 !important;
+  color: #493768 !important;
+  border: 1px solid #d7cce3 !important;
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-button.active,
+.admin-tab.active {
+  background: var(--primary-purple) !important;
+  color: white !important;
+}
+
+.main-content {
+  width: 96% !important;
+  max-width: 1900px !important;
+  margin: 22px auto !important;
+  padding: 0 !important;
+}
+
+.content-section {
+  width: 100%;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 25px !important;
+  box-shadow: 0 4px 16px rgba(57, 39, 80, 0.08);
+}
+
+.section-heading h2,
+.dashboard-subsection h3 {
+  color: var(--deep-purple) !important;
+}
+
+/* BUTTONS */
+
+.primary-button {
+  background: var(--primary-purple) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 11px 18px !important;
+  font-weight: 600;
+}
+
+.secondary-button {
+  background: var(--soft-purple) !important;
+  color: var(--deep-purple) !important;
+  border: 1px solid #cfc0df !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  font-weight: 600;
+}
+
+/* =========================================
+   PUBLIC EMERGENCY FORM - ROW/COLUMN LAYOUT
+   ========================================= */
+
+.emergency-form {
+  width: 100%;
+  max-width: 1150px;
+  margin: 20px auto 0;
+}
+
+.emergency-form .form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px 22px !important;
+  align-items: start;
+}
+
+.emergency-form .form-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 15px;
+}
+
+.emergency-form label,
+.form-group label {
+  color: #493768 !important;
+  font-weight: 600;
+}
+
+.emergency-form input,
+.emergency-form select,
+.emergency-form textarea,
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px !important;
+  border: 1px solid #d4c9df !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #29243a !important;
+  font-size: 14px;
+}
+
+.emergency-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.location-group {
+  grid-column: span 2;
+}
+
+.location-group .secondary-button {
+  align-self: flex-start;
+}
+
+.emergency-form > .primary-button {
+  margin-top: 8px;
+  min-width: 190px;
+}
+
+/* =========================================
+   ADMIN DASHBOARD SUMMARY
+   ========================================= */
+
+.admin-dashboard-layout {
+  width: 100%;
+}
+
+.dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  margin: 20px 0;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 88px;
+  padding: 15px;
+  background: #fffdf9 !important;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  box-shadow: 0 3px 10px rgba(57, 39, 80, 0.07);
+}
+
+.summary-card > span {
+  font-size: 27px;
+}
+
+.summary-card h3 {
+  margin: 0 0 5px;
+  color: var(--deep-purple);
+  font-size: 25px;
+}
+
+.summary-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* THREE MAIN ADMIN COLUMNS */
+
+.admin-three-columns {
+  display: grid !important;
+  grid-template-columns: minmax(210px, 0.85fr) minmax(450px, 1.8fr) minmax(260px, 1fr);
+  gap: 15px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.admin-column {
+  min-width: 0;
+  background: #fffdf9;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 13px;
+  box-shadow: 0 3px 12px rgba(57, 39, 80, 0.07);
+}
+
+.column-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #eae2f2;
+  border-radius: 8px;
+  color: var(--deep-purple);
+}
+
+.column-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.column-heading span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.column-scroll {
+  min-width: 0;
+  max-height: 690px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 3px;
+}
+
+/* FOUR-COLUMN CARD GRID WHEN THERE IS ROOM.
+   Falls back to two columns in the centre panel. */
+
+.admin-column:nth-child(2) .column-scroll {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 12px;
+}
+
+.compact-ambulance-card,
+.compact-emergency-card {
+  min-width: 0;
+  padding: 13px;
+  margin-bottom: 10px;
+  background: #f8f4fb !important;
+  border: 1px solid #dcd1e8 !important;
+  border-radius: 9px;
+  color: var(--text-dark) !important;
+  overflow-wrap: anywhere;
+}
+
+.compact-emergency-card {
+  margin: 0 !important;
+}
+
+.compact-emergency-card h4,
+.compact-ambulance-card strong {
+  color: var(--deep-purple);
+}
+
+.compact-emergency-card p,
+.compact-ambulance-card p {
+  color: #393344 !important;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 7px 0;
+}
+
+.compact-emergency-card .form-group {
+  margin-top: 12px;
+}
+
+.compact-emergency-card select,
+.recommendation-panel select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  margin: 6px 0;
+  background: white;
+  color: #29243a;
+  border: 1px solid #cfc2dc;
+  border-radius: 7px;
+}
+
+.recommendation-panel {
+  margin-top: 12px;
+  padding: 12px;
+  background: #eee8f6;
+  border: 1px solid #d7c9e5;
+  border-radius: 9px;
+}
+
+.status-label {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e9e1f0;
+  color: #493768 !important;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.available-status {
+  background: #dff2e5 !important;
+  color: #176338 !important;
+}
+
+/* =========================================
+   TRAFFIC DASHBOARD
+   ========================================= */
+
+.traffic-dashboard {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 15px !important;
+  color: var(--text-dark);
+  background: #fffdf9;
+  border-radius: 12px;
+}
+
+.traffic-dashboard h2,
+.traffic-dashboard h3,
+.traffic-dashboard h4 {
+  color: var(--deep-purple) !important;
+}
+
+/* Route comparison cards */
+
+.route-comparison-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 13px !important;
+  margin: 16px 0;
+}
+
+.route-comparison-grid > * {
+  min-width: 0;
+  padding: 15px !important;
+  background: #eee8f6 !important;
+  color: #29243a !important;
+  border: 1px solid #d3c5e2 !important;
+  border-radius: 10px !important;
+  overflow-wrap: anywhere;
+}
+
+.traffic-dashboard p,
+.traffic-dashboard label,
+.traffic-dashboard span {
+  color: inherit;
+}
+
+/* Map and controls side by side */
+
+.traffic-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr) !important;
+  gap: 18px !important;
+  align-items: start;
+  width: 100%;
+  margin-top: 18px;
+}
+
+.traffic-map-container {
+  width: 100% !important;
+  min-width: 0;
+  padding: 10px;
+  background: #fffdf9;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.traffic-map-container .leaflet-container {
+  width: 100% !important;
+  height: 440px !important;
+  min-height: 350px;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+/* Controls, ambulance selection and simulation */
+
+.traffic-layout > *:not(.traffic-map-container) {
+  min-width: 0;
+}
+
+.traffic-dashboard select,
+.traffic-dashboard button {
+  max-width: 100%;
+  border-radius: 7px;
+}
+
+.traffic-dashboard select {
+  min-height: 40px;
+  padding: 9px 11px;
+  background: white;
+  color: #29243a;
+  border: 1px solid #cfc2dc;
+}
+
+.traffic-dashboard button {
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+.signal-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.signal-grid > * {
+  min-width: 0;
+  padding: 12px;
+  background: #f4eff8;
+  border: 1px solid #d8cce5;
+  border-radius: 9px;
+}
+
+/* Other traffic panels and cards */
+
+.traffic-dashboard .data-card,
+.traffic-dashboard .emergency-card {
+  background: #f8f4fb !important;
+  color: #29243a !important;
+  border: 1px solid #dcd1e8 !important;
+  border-radius: 9px;
+  padding: 13px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.main-footer {
+  width: 100%;
+  margin-top: 30px;
+  padding: 17px;
+  text-align: center;
+  background: linear-gradient(120deg, #493768, #7963a1) !important;
+  color: white !important;
+}
+
+.main-footer p {
+  color: white !important;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 1150px) {
+  .admin-three-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .admin-column:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .traffic-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .traffic-map-container .leaflet-container {
+    height: 400px !important;
+  }
+}
+
+@media (max-width: 750px) {
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-three-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-column:nth-child(3) {
+    grid-column: auto;
+  }
+
+  .admin-column:nth-child(2) .column-scroll {
+    grid-template-columns: 1fr;
+  }
+
+  .route-comparison-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .emergency-form .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .location-group {
+    grid-column: auto;
+  }
+
+  .content-section {
+    padding: 15px !important;
+  }
+}
+
+@media (max-width: 450px) {
+  .dashboard-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .main-content {
+    width: 94% !important;
+  }
+}
+/* ADMIN EMERGENCY REQUEST GRID */
+.emergency-request-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.emergency-request-grid .compact-emergency-card {
+  min-width: 0;
+  height: fit-content;
+}
+
+/* Keep the purple and beige dashboard theme */
+.admin-column {
+  background: #fffaf3;
+  border: 1px solid #e2d5e9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.column-heading {
+  background: linear-gradient(135deg, #68428b, #9270ad);
+  color: white;
+  padding: 14px;
+}
+
+.compact-ambulance-card,
+.compact-emergency-card {
+  background: #fff;
+  color: #30243b;
+  border: 1px solid #e3d8e9;
+  border-radius: 10px;
+  padding: 13px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.compact-emergency-card p,
+.compact-ambulance-card p {
+  color: #40364a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.compact-emergency-card select,
+.compact-ambulance-card select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #cbb9d8;
+  border-radius: 7px;
+  background: #fff;
+  color: #30243b;
+}
+
+@media (max-width: 900px) {
+  .emergency-request-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================
+   HOSPITAL MANAGEMENT - PURPLE & BEIGE
+===================================== */
+
+.hospital-management {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 22px;
+  color: #30243b;
+}
+
+.hospital-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.hospital-dashboard-header h2 {
+  color: #65417f;
+  margin: 0 0 6px;
+}
+
+.hospital-dashboard-header p {
+  color: #75677d;
+  margin: 0;
+}
+
+.hospital-refresh-btn {
+  background: #79549a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* TOP SUMMARY */
+
+.hospital-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.hospital-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 95px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e4d8eb;
+  box-shadow: 0 3px 10px rgba(65, 40, 80, 0.07);
+}
+
+.hospital-summary-card > span {
+  font-size: 28px;
+}
+
+.hospital-summary-card h3 {
+  font-size: 25px;
+  margin: 0;
+  color: #56366f;
+}
+
+.hospital-summary-card p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #5e5266;
+}
+
+.purple-card { background: #eee5f5; }
+.beige-card { background: #f8efe2; }
+.lavender-card { background: #e9eafa; }
+.green-card { background: #e7f3e9; }
+
+/* BED OVERVIEW */
+
+.hospital-bed-overview {
+  background: #f8f0e5;
+  border: 1px solid #eadbc8;
+  border-radius: 13px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.hospital-bed-overview h3 {
+  color: #65417f;
+  margin: 0 0 16px;
+}
+
+.hospital-bed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bed-stat-card {
+  background: #fff;
+  border: 1px solid #e7dce9;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.bed-stat-card h2 {
+  margin: 0;
+  font-size: 27px;
+  color: #65417f;
+}
+
+.bed-stat-card p {
+  margin: 6px 0 0;
+  color: #65566d;
+}
+
+.available-bed h2 { color: #23834d; }
+.occupied-bed h2 { color: #bd7139; }
+
+/* TWO MAIN COLUMNS */
+
+.hospital-two-column-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.hospital-dashboard-panel {
+  min-width: 0;
+  background: #fffaf4;
+  border: 1px solid #dfd1e8;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(65, 40, 80, 0.07);
+}
+
+.hospital-panel-heading {
+  background: linear-gradient(135deg, #68428b, #9270ad);
+  color: white;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hospital-panel-heading h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.hospital-panel-heading span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* REGISTERED HOSPITAL GRID */
+
+.hospital-card-grid {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  max-height: 650px;
+  overflow-y: auto;
+}
+
+.hospital-info-card {
+  min-width: 0;
+  background: #f8efe2;
+  border: 1px solid #e5d4bc;
+  border-radius: 11px;
+  padding: 15px;
+  overflow-wrap: anywhere;
+}
+
+.hospital-info-card h4 {
+  color: #65417f;
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.hospital-info-card p {
+  color: #504455;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.hospital-capacity-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 13px;
+}
+
+.hospital-capacity-details div {
+  background: white;
+  border: 1px solid #e5d9e9;
+  border-radius: 7px;
+  text-align: center;
+  padding: 8px 3px;
+}
+
+.hospital-capacity-details strong {
+  display: block;
+  color: #65417f;
+  font-size: 17px;
+}
+
+.hospital-capacity-details span {
+  display: block;
+  color: #6a5d70;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* NOTIFICATIONS */
+
+.hospital-filter-area {
+  padding: 13px 14px 0;
+}
+
+.hospital-filter-area label,
+.hospital-status-control label {
+  display: block;
+  color: #65417f;
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.hospital-filter-area select,
+.hospital-status-control select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbb9d8;
+  border-radius: 7px;
+  background: white;
+  color: #30243b;
+}
+
+.hospital-notification-grid {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.hospital-notification-card {
+  min-width: 0;
+  background: #eee7f5;
+  border: 1px solid #d8c9e4;
+  border-radius: 11px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+.hospital-notification-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hospital-notification-top h4 {
+  margin: 0;
+  color: #65417f;
+}
+
+.hospital-status-badge {
+  background: #d9c9e9;
+  color: #56366f;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hospital-notification-card p {
+  color: #40364a;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.hospital-status-control {
+  margin-top: 13px;
+}
+
+/* MESSAGE */
+
+.hospital-message {
+  background: #eee5f5;
+  color: #56366f;
+  border: 1px solid #d8c9e4;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .hospital-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hospital-two-column-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hospital-management {
+    padding: 12px;
+  }
+
+  .hospital-dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hospital-summary-grid,
+  .hospital-bed-grid,
+  .hospital-card-grid,
+  .hospital-notification-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   HOSPITAL MANAGEMENT - TWO COLUMN LAYOUT
+   ========================================== */
+
+.hospital-management {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  color: #33264a;
+}
+
+.hospital-management .hospital-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.hospital-management .hospital-bed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hospital-management .stat-card,
+.hospital-management .data-card,
+.hospital-management .emergency-card {
+  background: #fffaf2;
+  border: 1px solid #e5d8c9;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 3px 10px rgba(55, 35, 75, 0.07);
+}
+
+.hospital-management .stat-card h3 {
+  color: #65418b;
+  font-size: 25px;
+  margin: 0 0 6px;
+}
+
+.hospital-management .stat-card p {
+  color: #665b70;
+  margin: 0;
+  font-weight: 600;
+}
+
+.hospital-management .hospital-two-column-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.hospital-management .hospital-panel {
+  min-width: 0;
+  background: #fdf9f2;
+  border: 1px solid #e5d8c9;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.hospital-management .hospital-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hospital-management .hospital-info-card {
+  min-width: 0;
+  background: #fff;
+  border-left: 4px solid #8060a5;
+  overflow-wrap: anywhere;
+}
+
+.hospital-management .hospital-bed-details {
+  background: #f1eaf6;
+  border-radius: 9px;
+  padding: 9px 12px;
+  margin-top: 10px;
+}
+
+.hospital-management .hospital-bed-details p {
+  margin: 5px 0;
+}
+
+.hospital-management .hospital-notifications-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hospital-management .hospital-notification-card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #dfd2e9;
+  border-left: 4px solid #8060a5;
+  border-radius: 11px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+.hospital-management .hospital-notification-card p {
+  margin: 7px 0;
+  color: #51465c;
+}
+
+.hospital-management .hospital-notification-card .card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hospital-management .hospital-status-control select,
+.hospital-management .hospital-filter select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #cbb9dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #33264a;
+  padding: 8px;
+}
+
+.hospital-management .status-label {
+  background: #eee5f5;
+  color: #65418b;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hospital-management .dashboard-subsection {
+  margin-top: 20px;
+}
+
+.hospital-management .dashboard-subsection > h3 {
+  color: #563875;
+  margin-bottom: 12px;
+}
+
+.hospital-management .hospital-refresh {
+  margin-top: 18px;
+  text-align: right;
+}
+
+@media (max-width: 1000px) {
+  .hospital-management .hospital-two-column-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .hospital-management .hospital-summary-grid,
+  .hospital-management .hospital-bed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hospital-management .hospital-cards-grid,
+  .hospital-management .hospital-notifications-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   PUBLIC EMERGENCY REPORTING - LARGE TEXT
+========================================= */
+
+.public-emergency-report,
+.emergency-report-form {
+  font-size: 17px;
+  color: #33264a;
+}
+
+.public-emergency-report h2,
+.emergency-report-form h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #6b3fa0;
+  margin-bottom: 12px;
+}
+
+.public-emergency-report p,
+.emergency-report-form p {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.public-emergency-report label,
+.emergency-report-form label {
+  display: block;
+  font-size: 17px;
+  font-weight: 750;
+  color: #39264f;
+  margin-bottom: 9px;
+}
+
+.public-emergency-report input,
+.public-emergency-report select,
+.public-emergency-report textarea,
+.emergency-report-form input,
+.emergency-report-form select,
+.emergency-report-form textarea {
+  font-size: 17px;
+  font-weight: 500;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: #30233e;
+  border: 2px solid #cbb8df;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.public-emergency-report textarea,
+.emergency-report-form textarea {
+  min-height: 120px;
+}
+
+.public-emergency-report input[type="radio"],
+.public-emergency-report input[type="checkbox"],
+.emergency-report-form input[type="radio"],
+.emergency-report-form input[type="checkbox"] {
+  transform: scale(1.2);
+  margin-right: 9px;
+}
+
+.public-emergency-report button,
+.emergency-report-form button {
+  font-size: 18px;
+  font-weight: 800;
+  padding: 14px 22px;
+  border-radius: 10px;
+}
+
+.public-emergency-report .emergency-submit,
+.emergency-report-form .emergency-submit {
+  font-size: 19px;
+  font-weight: 850;
+  min-height: 52px;
+}
+
+.public-emergency-report *,
+.emergency-report-form * {
+  line-height: 1.5;
+}
+
+/* ===== PUBLIC EMERGENCY REPORTING - THEME MATCH ===== */
+
+.public-emergency-report,
+.emergency-report-form,
+.emergency-form,
+.emergency-report,
+.emergency-section {
+    font-size: 19px !important;
+    color: #493957 !important;
+}
+
+/* Heading */
+.public-emergency-report h2,
+.emergency-report-form h2,
+.emergency-form h2,
+.emergency-report h2,
+.emergency-section h2 {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #654b7c !important;
+}
+
+/* Labels */
+.public-emergency-report label,
+.emergency-report-form label,
+.emergency-form label,
+.emergency-report label,
+.emergency-section label {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #51445d !important;
+}
+
+/* Input fields */
+.public-emergency-report input,
+.public-emergency-report select,
+.public-emergency-report textarea,
+.emergency-report-form input,
+.emergency-report-form select,
+.emergency-report-form textarea,
+.emergency-form input,
+.emergency-form select,
+.emergency-form textarea {
+    font-size: 17px !important;
+    color: #493957 !important;
+    background: #fffaf3 !important;
+    border: 1.5px solid #d6c9df !important;
+    border-radius: 9px !important;
+    padding: 12px 14px !important;
+    min-height: 48px !important;
+}
+
+/* Supporting text */
+.public-emergency-report p,
+.emergency-report-form p,
+.emergency-form p {
+    font-size: 17px !important;
+    color: #71647a !important;
+    font-weight: 500 !important;
+}
+
+/* Submit button */
+.public-emergency-report button,
+.emergency-report-form button,
+.emergency-form button {
+    font-size: 18px !important;
+    font-weight: 750 !important;
+}
+
+/* Main Project Heading */
+.project-title,
+.hero-title,
+.main-heading {
+    font-size: 40px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+/* Subtitle */
+.project-subtitle,
+.hero-subtitle {
+    font-size: 20px !important;
+    line-height: 1.6 !important;
+    text-align: center;
+}
+
+/* Responsive heading */
+@media (max-width: 768px) {
+    .project-title,
+    .hero-title,
+    .main-heading {
+        font-size: 30px !important;
+    }
+
+    .project-subtitle,
+    .hero-subtitle {
+        font-size: 17px !important;
+    }
+}
+
+
+/* MAIN PROJECT TITLE */
+.project-title,
+.hero-title,
+.main-heading {
+    font-size: 48px !important;
+    font-weight: 900 !important;
+    line-height: 1.3 !important;
+    text-align: center;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px !important;
+}
+
+/* AI-POWERED SMART AMBULANCE NAVIGATION */
+.project-title span,
+.hero-title span,
+.main-heading span {
+    font-size: 44px !important;
+    font-weight: 900 !important;
+    display: inline-block;
+}
+
+/* TAGLINE */
+.project-tagline,
+.hero-tagline {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* DESCRIPTION */
+.project-description,
+.hero-description {
+    font-size: 19px !important;
+    line-height: 1.7 !important;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+    .project-title,
+    .hero-title,
+    .main-heading {
+        font-size: 34px !important;
+    }
+
+    .project-title span,
+    .hero-title span,
+    .main-heading span {
+        font-size: 32px !important;
+    }
+
+    .project-tagline,
+    .hero-tagline {
+        font-size: 19px !important;
+    }
+}
